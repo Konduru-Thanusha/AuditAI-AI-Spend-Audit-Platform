@@ -1,0 +1,353 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>AuditAI - AI Spend Audit</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 0;
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:#22d3ee;
+}
+
+nav button{
+background:#06b6d4;
+border:none;
+padding:12px 20px;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+color:white;
+font-weight:600;
+}
+
+.hero{
+text-align:center;
+padding:100px 0;
+}
+
+.hero h1{
+font-size:65px;
+font-weight:800;
+line-height:1.1;
+}
+
+.hero p{
+margin-top:20px;
+font-size:22px;
+color:#cbd5e1;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.hero button{
+margin-top:35px;
+background:#06b6d4;
+border:none;
+padding:18px 35px;
+font-size:20px;
+border-radius:16px;
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.audit-section{
+padding:60px 0;
+}
+
+.audit-card{
+background:#1e293b;
+padding:40px;
+border-radius:25px;
+max-width:700px;
+margin:auto;
+}
+
+.audit-card h2{
+font-size:35px;
+margin-bottom:25px;
+text-align:center;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:10px;
+font-size:17px;
+}
+
+input, select{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:none;
+background:#334155;
+color:white;
+font-size:16px;
+}
+
+.audit-btn{
+width:100%;
+background:#06b6d4;
+padding:18px;
+border:none;
+border-radius:14px;
+font-size:20px;
+font-weight:700;
+cursor:pointer;
+}
+
+.result{
+display:none;
+margin-top:30px;
+background:#0f172a;
+padding:30px;
+border-radius:20px;
+}
+
+.result h3{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.savings{
+font-size:40px;
+font-weight:800;
+color:#22d3ee;
+}
+
+.features{
+padding:100px 0;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.feature-card{
+background:#1e293b;
+padding:30px;
+border-radius:25px;
+}
+
+.feature-card h3{
+font-size:25px;
+margin-bottom:15px;
+}
+
+.feature-card p{
+color:#cbd5e1;
+line-height:1.7;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:#94a3b8;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:42px;
+}
+.hero p{
+font-size:18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+<div class="logo">AuditAI</div>
+<button onclick="scrollToAudit()">Start Audit</button>
+</nav>
+
+<section class="hero">
+<h1>Stop Overpaying<br>For AI Tools</h1>
+
+<p>
+Get an instant audit of your AI spending and discover
+cheaper plans, smarter alternatives, and hidden savings.
+</p>
+
+<button onclick="scrollToAudit()">
+Run Free Audit
+</button>
+</section>
+
+<section class="features">
+
+<div class="feature-card">
+<h3>💰 Save Money</h3>
+<p>Find unnecessary AI spending instantly.</p>
+</div>
+
+<div class="feature-card">
+<h3>🤖 Smart Recommendations</h3>
+<p>Get AI-powered suggestions for cheaper alternatives.</p>
+</div>
+
+<div class="feature-card">
+<h3>📊 Spend Analytics</h3>
+<p>See monthly and yearly savings in seconds.</p>
+</div>
+
+</section>
+
+<section class="audit-section" id="audit">
+
+<div class="audit-card">
+
+<h2>AI Spend Audit</h2>
+
+<div class="input-group">
+<label>AI Tool</label>
+<select id="tool">
+<option value="">Select Tool</option>
+<option>ChatGPT</option>
+<option>Claude</option>
+<option>Cursor</option>
+<option>GitHub Copilot</option>
+<option>Gemini</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Monthly Spend ($)</label>
+<input type="number" id="spend" placeholder="Enter amount">
+</div>
+
+<div class="input-group">
+<label>Team Size</label>
+<input type="number" id="team" placeholder="Enter team size">
+</div>
+
+<div class="input-group">
+<label>Primary Use Case</label>
+<select id="usecase">
+<option>Coding</option>
+<option>Writing</option>
+<option>Research</option>
+<option>Data Analysis</option>
+<option>Mixed</option>
+</select>
+</div>
+
+<button class="audit-btn" onclick="runAudit()">
+Run Audit
+</button>
+
+<div class="result" id="result">
+<h3>Your Savings Report</h3>
+
+<p class="savings" id="savingAmount">
+$0/month
+</p>
+
+<p id="reason"></p>
+
+<br>
+
+<p id="yearly"></p>
+</div>
+
+</div>
+</section>
+
+<footer>
+AuditAI © 2026 | Built for Credex Assignment
+</footer>
+
+</div>
+
+<script>
+function scrollToAudit(){
+document.getElementById("audit")
+.scrollIntoView({behavior:"smooth"});
+}
+
+function runAudit(){
+
+let tool =
+document.getElementById("tool").value;
+
+let spend =
+parseFloat(document.getElementById("spend").value);
+
+let savings = 0;
+let reason = "";
+
+if(!tool || !spend){
+alert("Please fill all details");
+return;
+}
+
+if(spend > 200){
+savings = spend * 0.35;
+reason =
+"You may be overspending. A lower-tier plan or discounted credits can reduce cost.";
+}
+else{
+savings = spend * 0.10;
+reason =
+"Your spend looks reasonable, but optimization is still possible.";
+}
+
+document.getElementById("result")
+.style.display = "block";
+
+document.getElementById("savingAmount")
+.innerText =
+"$" + savings.toFixed(2) + "/month";
+
+document.getElementById("yearly")
+.innerText =
+"Estimated Annual Savings: $" +
+(savings * 12).toFixed(2);
+
+document.getElementById("reason")
+.innerText = reason;
+}
+</script>
+
+</body>
+</html>
